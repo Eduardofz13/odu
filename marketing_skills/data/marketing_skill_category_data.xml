@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="category_seo_content" model="marketing.skill.category">
+            <field name="name">SEO &amp; Content</field>
+            <field name="code">seo</field>
+            <field name="sequence">10</field>
+            <field name="color">1</field>
+            <field name="description">Search engine optimization, content strategy, site architecture, and technical SEO skills for driving organic traffic and improving search visibility.</field>
+        </record>
+
+        <record id="category_cro" model="marketing.skill.category">
+            <field name="name">CRO (Conversion Rate Optimization)</field>
+            <field name="code">cro</field>
+            <field name="sequence">20</field>
+            <field name="color">2</field>
+            <field name="description">Conversion rate optimization skills for improving signup flows, landing pages, forms, popups, onboarding, and paywall experiences.</field>
+        </record>
+
+        <record id="category_copywriting" model="marketing.skill.category">
+            <field name="name">Copywriting &amp; Content</field>
+            <field name="code">copy</field>
+            <field name="sequence">30</field>
+            <field name="color">3</field>
+            <field name="description">Copywriting, copy editing, email sequences, cold outreach, and social media content creation skills.</field>
+        </record>
+
+        <record id="category_paid_measurement" model="marketing.skill.category">
+            <field name="name">Paid &amp; Measurement</field>
+            <field name="code">paid</field>
+            <field name="sequence">40</field>
+            <field name="color">4</field>
+            <field name="description">Paid advertising, ad creative development, A/B testing, and analytics tracking skills for measuring marketing performance.</field>
+        </record>
+
+        <record id="category_growth_retention" model="marketing.skill.category">
+            <field name="name">Growth &amp; Retention</field>
+            <field name="code">growth</field>
+            <field name="sequence">50</field>
+            <field name="color">5</field>
+            <field name="description">Growth strategies including referral programs, free tool development, churn prevention, and lead magnet creation.</field>
+        </record>
+
+        <record id="category_sales_revops" model="marketing.skill.category">
+            <field name="name">Sales &amp; RevOps</field>
+            <field name="code">sales</field>
+            <field name="sequence">60</field>
+            <field name="color">6</field>
+            <field name="description">Revenue operations, sales enablement, launch strategy, and pricing strategy skills for driving revenue growth.</field>
+        </record>
+
+        <record id="category_strategy" model="marketing.skill.category">
+            <field name="name">Strategy &amp; Research</field>
+            <field name="code">strategy</field>
+            <field name="sequence">70</field>
+            <field name="color">7</field>
+            <field name="description">Marketing strategy, psychology, customer research, competitor analysis, and product marketing context skills.</field>
+        </record>
+
+    </data>
+</odoo>

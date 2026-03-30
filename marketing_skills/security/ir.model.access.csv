@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_marketing_skill_category_user,marketing.skill.category.user,model_marketing_skill_category,group_marketing_user,1,1,1,0
+access_marketing_skill_category_manager,marketing.skill.category.manager,model_marketing_skill_category,group_marketing_manager,1,1,1,1
+access_marketing_skill_user,marketing.skill.user,model_marketing_skill,group_marketing_user,1,1,1,0
+access_marketing_skill_manager,marketing.skill.manager,model_marketing_skill,group_marketing_manager,1,1,1,1
+access_marketing_campaign_user,marketing.campaign.user,model_marketing_campaign,group_marketing_user,1,1,1,0
+access_marketing_campaign_manager,marketing.campaign.manager,model_marketing_campaign,group_marketing_manager,1,1,1,1
+access_marketing_channel_user,marketing.channel.user,model_marketing_channel,group_marketing_user,1,1,1,0
+access_marketing_channel_manager,marketing.channel.manager,model_marketing_channel,group_marketing_manager,1,1,1,1

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Skill Tree View -->
+    <record id="marketing_skill_view_tree" model="ir.ui.view">
+        <field name="name">marketing.skill.tree</field>
+        <field name="model">marketing.skill</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="technical_name"/>
+                <field name="category_id"/>
+                <field name="difficulty" widget="badge"
+                       decoration-info="difficulty == 'beginner'"
+                       decoration-warning="difficulty == 'intermediate'"
+                       decoration-danger="difficulty == 'advanced'"/>
+                <field name="campaign_count" string="Campaigns"/>
+                <field name="active" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Skill Form View -->
+    <record id="marketing_skill_view_form" model="ir.ui.view">
+        <field name="name">marketing.skill.form</field>
+        <field name="model">marketing.skill</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Skill Name"/>
+                        </h1>
+                        <field name="technical_name" placeholder="technical-name"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category_id"/>
+                            <field name="difficulty"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="campaign_count"/>
+                            <field name="color" widget="color_picker"/>
+                            <field name="active" invisible="True"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Describe this marketing skill, its purpose, and how to use it..."/>
+                        </page>
+                        <page string="Trigger Phrases" name="triggers">
+                            <field name="trigger_phrases" placeholder="Keywords and phrases that indicate when to use this skill..."/>
+                        </page>
+                        <page string="Related Skills" name="related">
+                            <field name="related_skill_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="category_id"/>
+                                    <field name="difficulty"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Campaigns" name="campaigns">
+                            <field name="campaign_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="state" widget="badge"
+                                           decoration-info="state == 'draft'"
+                                           decoration-success="state == 'active'"
+                                           decoration-warning="state == 'paused'"
+                                           decoration-muted="state == 'done'"/>
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Skill Kanban View -->
+    <record id="marketing_skill_view_kanban" model="ir.ui.view">
+        <field name="name">marketing.skill.kanban</field>
+        <field name="model">marketing.skill</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="category_id">
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="difficulty"/>
+                <field name="color"/>
+                <field name="campaign_count"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="color" widget="color_picker"/>
+                        <div>
+                            <strong><field name="name"/></strong>
+                        </div>
+                        <div>
+                            <field name="difficulty" widget="badge"
+                                   decoration-info="difficulty == 'beginner'"
+                                   decoration-warning="difficulty == 'intermediate'"
+                                   decoration-danger="difficulty == 'advanced'"/>
+                        </div>
+                        <div t-if="record.campaign_count.raw_value > 0">
+                            <field name="campaign_count"/> campaign(s)
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Skill Search View -->
+    <record id="marketing_skill_view_search" model="ir.ui.view">
+        <field name="name">marketing.skill.search</field>
+        <field name="model">marketing.skill</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="technical_name"/>
+                <field name="category_id"/>
+                <separator/>
+                <filter string="Beginner" name="beginner" domain="[('difficulty', '=', 'beginner')]"/>
+                <filter string="Intermediate" name="intermediate" domain="[('difficulty', '=', 'intermediate')]"/>
+                <filter string="Advanced" name="advanced" domain="[('difficulty', '=', 'advanced')]"/>
+                <separator/>
+                <filter string="Archived" name="archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Category" name="groupby_category" context="{'group_by': 'category_id'}"/>
+                    <filter string="Difficulty" name="groupby_difficulty" context="{'group_by': 'difficulty'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Skill Action -->
+    <record id="marketing_skill_action" model="ir.actions.act_window">
+        <field name="name">Marketing Skills</field>
+        <field name="res_model">marketing.skill</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="marketing_skill_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a marketing skill
+            </p>
+            <p>
+                Marketing skills help your team organize and apply proven marketing strategies
+                across SEO, CRO, copywriting, paid ads, and more.
+            </p>
+        </field>
+    </record>
+
+</odoo>

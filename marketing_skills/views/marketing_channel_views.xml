@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Channel Tree View -->
+    <record id="marketing_channel_view_tree" model="ir.ui.view">
+        <field name="name">marketing.channel.tree</field>
+        <field name="model">marketing.channel</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="channel_type" widget="badge"/>
+                <field name="campaign_count" string="Campaigns"/>
+                <field name="active" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Channel Form View -->
+    <record id="marketing_channel_view_form" model="ir.ui.view">
+        <field name="name">marketing.channel.form</field>
+        <field name="model">marketing.channel</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Channel Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="channel_type"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="campaign_count"/>
+                            <field name="active" invisible="True"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" placeholder="Describe this marketing channel..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Channel Search View -->
+    <record id="marketing_channel_view_search" model="ir.ui.view">
+        <field name="name">marketing.channel.search</field>
+        <field name="model">marketing.channel</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="channel_type"/>
+                <separator/>
+                <filter string="Organic" name="organic" domain="[('channel_type', '=', 'organic')]"/>
+                <filter string="Paid" name="paid" domain="[('channel_type', '=', 'paid')]"/>
+                <filter string="Email" name="email" domain="[('channel_type', '=', 'email')]"/>
+                <filter string="Social" name="social" domain="[('channel_type', '=', 'social')]"/>
+                <separator/>
+                <filter string="Archived" name="archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Type" name="groupby_type" context="{'group_by': 'channel_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Channel Action -->
+    <record id="marketing_channel_action" model="ir.actions.act_window">
+        <field name="name">Channels</field>
+        <field name="res_model">marketing.channel</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Define your marketing channels
+            </p>
+            <p>
+                Set up channels like Google Ads, Email, SEO, Social Media, and more
+                to track which channels your campaigns use.
+            </p>
+        </field>
+    </record>
+
+</odoo>

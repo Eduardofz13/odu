@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Demo Channels -->
+        <record id="channel_google_ads" model="marketing.channel">
+            <field name="name">Google Ads</field>
+            <field name="channel_type">paid</field>
+            <field name="sequence">10</field>
+            <field name="description">Google Ads (Search, Display, YouTube) paid advertising channel.</field>
+        </record>
+
+        <record id="channel_email" model="marketing.channel">
+            <field name="name">Email Marketing</field>
+            <field name="channel_type">email</field>
+            <field name="sequence">20</field>
+            <field name="description">Email marketing via Mailchimp, Customer.io, Resend, or similar platforms.</field>
+        </record>
+
+        <record id="channel_social_media" model="marketing.channel">
+            <field name="name">Social Media</field>
+            <field name="channel_type">social</field>
+            <field name="sequence">30</field>
+            <field name="description">Organic social media across LinkedIn, Twitter/X, Instagram, and other platforms.</field>
+        </record>
+
+        <record id="channel_seo" model="marketing.channel">
+            <field name="name">Organic Search (SEO)</field>
+            <field name="channel_type">organic</field>
+            <field name="sequence">40</field>
+            <field name="description">Organic search traffic driven by SEO optimization and content marketing.</field>
+        </record>
+
+        <record id="channel_referral" model="marketing.channel">
+            <field name="name">Referral Program</field>
+            <field name="channel_type">referral</field>
+            <field name="sequence">50</field>
+            <field name="description">Word-of-mouth and referral program driven growth.</field>
+        </record>
+
+        <record id="channel_content" model="marketing.channel">
+            <field name="name">Content Marketing</field>
+            <field name="channel_type">content</field>
+            <field name="sequence">60</field>
+            <field name="description">Blog posts, guides, case studies, and other content marketing efforts.</field>
+        </record>
+
+        <record id="channel_meta_ads" model="marketing.channel">
+            <field name="name">Meta Ads</field>
+            <field name="channel_type">paid</field>
+            <field name="sequence">70</field>
+            <field name="description">Meta (Facebook/Instagram) paid advertising campaigns.</field>
+        </record>
+
+        <record id="channel_linkedin_ads" model="marketing.channel">
+            <field name="name">LinkedIn Ads</field>
+            <field name="channel_type">paid</field>
+            <field name="sequence">80</field>
+            <field name="description">LinkedIn paid advertising for B2B targeting.</field>
+        </record>
+
+        <!-- Demo Campaign: Product Launch -->
+        <record id="campaign_product_launch" model="marketing.campaign">
+            <field name="name">Q2 Product Launch Campaign</field>
+            <field name="state">active</field>
+            <field name="date_start">2026-04-01</field>
+            <field name="date_end">2026-06-30</field>
+            <field name="budget">15000.00</field>
+            <field name="objective">Launch new product feature with multi-channel campaign targeting 1000 signups in Q2.</field>
+            <field name="description"><![CDATA[
+                <p>Comprehensive product launch campaign leveraging paid ads, email sequences,
+                social content, and landing page optimization to drive signups for the new feature.</p>
+                <ul>
+                    <li>Phase 1: Pre-launch teaser and waitlist (2 weeks)</li>
+                    <li>Phase 2: Launch announcement across all channels (1 week)</li>
+                    <li>Phase 3: Sustained growth and optimization (9 weeks)</li>
+                </ul>
+            ]]></field>
+            <field name="skill_ids" eval="[
+                (4, ref('skill_launch_strategy')),
+                (4, ref('skill_paid_ads')),
+                (4, ref('skill_ad_creative')),
+                (4, ref('skill_email_sequence')),
+                (4, ref('skill_social_content')),
+                (4, ref('skill_page_cro')),
+                (4, ref('skill_copywriting')),
+                (4, ref('skill_analytics_tracking')),
+            ]"/>
+            <field name="channel_ids" eval="[
+                (4, ref('channel_google_ads')),
+                (4, ref('channel_meta_ads')),
+                (4, ref('channel_email')),
+                (4, ref('channel_social_media')),
+                (4, ref('channel_content')),
+            ]"/>
+        </record>
+
+        <!-- Demo Campaign: SEO Growth -->
+        <record id="campaign_seo_growth" model="marketing.campaign">
+            <field name="name">SEO Content Growth Initiative</field>
+            <field name="state">draft</field>
+            <field name="date_start">2026-05-01</field>
+            <field name="date_end">2026-12-31</field>
+            <field name="budget">5000.00</field>
+            <field name="objective">Increase organic traffic by 50% through programmatic SEO, content strategy, and technical optimization.</field>
+            <field name="description"><![CDATA[
+                <p>Long-term SEO initiative focused on building topical authority through
+                content clusters, programmatic pages, and technical SEO improvements.</p>
+            ]]></field>
+            <field name="skill_ids" eval="[
+                (4, ref('skill_seo_audit')),
+                (4, ref('skill_ai_seo')),
+                (4, ref('skill_content_strategy')),
+                (4, ref('skill_programmatic_seo')),
+                (4, ref('skill_schema_markup')),
+                (4, ref('skill_site_architecture')),
+                (4, ref('skill_competitor_alternatives')),
+            ]"/>
+            <field name="channel_ids" eval="[
+                (4, ref('channel_seo')),
+                (4, ref('channel_content')),
+            ]"/>
+        </record>
+
+        <!-- Demo Campaign: Retention -->
+        <record id="campaign_retention" model="marketing.campaign">
+            <field name="name">Customer Retention Program</field>
+            <field name="state">active</field>
+            <field name="date_start">2026-03-01</field>
+            <field name="date_end">2026-09-30</field>
+            <field name="budget">8000.00</field>
+            <field name="objective">Reduce monthly churn by 25% through improved onboarding, engagement emails, and referral incentives.</field>
+            <field name="description"><![CDATA[
+                <p>Retention-focused campaign combining onboarding optimization, churn prevention
+                tactics, and a referral program to improve customer lifetime value.</p>
+            ]]></field>
+            <field name="skill_ids" eval="[
+                (4, ref('skill_churn_prevention')),
+                (4, ref('skill_onboarding_cro')),
+                (4, ref('skill_email_sequence')),
+                (4, ref('skill_referral_program')),
+                (4, ref('skill_customer_research')),
+            ]"/>
+            <field name="channel_ids" eval="[
+                (4, ref('channel_email')),
+                (4, ref('channel_referral')),
+            ]"/>
+        </record>
+
+    </data>
+</odoo>

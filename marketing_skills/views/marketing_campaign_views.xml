@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Campaign Tree View -->
+    <record id="marketing_campaign_view_tree" model="ir.ui.view">
+        <field name="name">marketing.campaign.tree</field>
+        <field name="model">marketing.campaign</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'active'"
+                       decoration-warning="state == 'paused'"
+                       decoration-muted="state == 'done'"/>
+                <field name="responsible_id" widget="many2one_avatar_user"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="budget" widget="monetary"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="skill_count" string="Skills"/>
+                <field name="channel_count" string="Channels"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Campaign Form View -->
+    <record id="marketing_campaign_view_form" model="ir.ui.view">
+        <field name="name">marketing.campaign.form</field>
+        <field name="model">marketing.campaign</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_activate" string="Activate"
+                            type="object" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_pause" string="Pause"
+                            type="object"
+                            invisible="state != 'active'"/>
+                    <button name="action_activate" string="Resume"
+                            type="object" class="btn-primary"
+                            invisible="state != 'paused'"/>
+                    <button name="action_done" string="Mark Done"
+                            type="object"
+                            invisible="state in ('done', 'draft')"/>
+                    <button name="action_draft" string="Reset to Draft"
+                            type="object"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,active,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Campaign Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="responsible_id" widget="many2one_avatar_user"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                        <group>
+                            <field name="budget" widget="monetary"/>
+                            <field name="currency_id" invisible="True"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="objective" placeholder="What is the goal of this campaign?"/>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Describe the campaign strategy and execution plan..."/>
+                        </page>
+                        <page string="Skills" name="skills">
+                            <field name="skill_ids" widget="many2many_tags"/>
+                            <field name="skill_ids" mode="tree">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="category_id"/>
+                                    <field name="difficulty" widget="badge"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Channels" name="channels">
+                            <field name="channel_ids" widget="many2many_tags"/>
+                            <field name="channel_ids" mode="tree">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="channel_type"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Internal notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Campaign Kanban View -->
+    <record id="marketing_campaign_view_kanban" model="ir.ui.view">
+        <field name="name">marketing.campaign.kanban</field>
+        <field name="model">marketing.campaign</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="name"/>
+                <field name="state"/>
+                <field name="responsible_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="skill_count"/>
+                <field name="channel_count"/>
+                <templates>
+                    <t t-name="card">
+                        <div>
+                            <strong><field name="name"/></strong>
+                        </div>
+                        <div>
+                            <field name="responsible_id" widget="many2one_avatar_user"/>
+                        </div>
+                        <div t-if="record.date_start.raw_value">
+                            <field name="date_start"/> - <field name="date_end"/>
+                        </div>
+                        <div>
+                            <field name="skill_count"/> skill(s) |
+                            <field name="channel_count"/> channel(s)
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Campaign Search View -->
+    <record id="marketing_campaign_view_search" model="ir.ui.view">
+        <field name="name">marketing.campaign.search</field>
+        <field name="model">marketing.campaign</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="responsible_id"/>
+                <field name="skill_ids"/>
+                <field name="channel_ids"/>
+                <separator/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Active" name="active_campaigns" domain="[('state', '=', 'active')]"/>
+                <filter string="Paused" name="paused" domain="[('state', '=', 'paused')]"/>
+                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter string="My Campaigns" name="my_campaigns" domain="[('responsible_id', '=', uid)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="groupby_state" context="{'group_by': 'state'}"/>
+                    <filter string="Responsible" name="groupby_responsible" context="{'group_by': 'responsible_id'}"/>
+                    <filter string="Start Date" name="groupby_date_start" context="{'group_by': 'date_start:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Campaign Action -->
+    <record id="marketing_campaign_action" model="ir.actions.act_window">
+        <field name="name">Campaigns</field>
+        <field name="res_model">marketing.campaign</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="marketing_campaign_view_search"/>
+        <field name="context">{'search_default_active_campaigns': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first marketing campaign
+            </p>
+            <p>
+                Track marketing campaigns, assign skills and channels, and manage your
+                marketing execution from start to finish.
+            </p>
+        </field>
+    </record>
+
+</odoo>

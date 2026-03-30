@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Top-level App Menu -->
+    <menuitem id="marketing_skills_menu_root"
+              name="Marketing Skills"
+              web_icon="marketing_skills,static/description/icon.png"
+              sequence="200"/>
+
+    <!-- Skills Section -->
+    <menuitem id="marketing_skills_menu_skills"
+              name="Skills"
+              parent="marketing_skills_menu_root"
+              sequence="10"/>
+
+    <menuitem id="marketing_skills_menu_skill_list"
+              name="All Skills"
+              parent="marketing_skills_menu_skills"
+              action="marketing_skill_action"
+              sequence="10"/>
+
+    <menuitem id="marketing_skills_menu_category_list"
+              name="Categories"
+              parent="marketing_skills_menu_skills"
+              action="marketing_skill_category_action"
+              sequence="20"/>
+
+    <!-- Campaigns Section -->
+    <menuitem id="marketing_skills_menu_campaigns"
+              name="Campaigns"
+              parent="marketing_skills_menu_root"
+              sequence="20"/>
+
+    <menuitem id="marketing_skills_menu_campaign_list"
+              name="All Campaigns"
+              parent="marketing_skills_menu_campaigns"
+              action="marketing_campaign_action"
+              sequence="10"/>
+
+    <!-- Configuration Section -->
+    <menuitem id="marketing_skills_menu_config"
+              name="Configuration"
+              parent="marketing_skills_menu_root"
+              sequence="90"
+              groups="group_marketing_manager"/>
+
+    <menuitem id="marketing_skills_menu_channel_list"
+              name="Channels"
+              parent="marketing_skills_menu_config"
+              action="marketing_channel_action"
+              sequence="10"/>
+
+</odoo>

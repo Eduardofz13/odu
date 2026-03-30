@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ==================== SEO & Content Skills ==================== -->
+
+        <record id="skill_seo_audit" model="marketing.skill">
+            <field name="name">SEO Audit</field>
+            <field name="technical_name">seo-audit</field>
+            <field name="category_id" ref="category_seo_content"/>
+            <field name="sequence">10</field>
+            <field name="difficulty">intermediate</field>
+            <field name="description"><![CDATA[
+                <p>Comprehensive SEO audit skill for analyzing website search performance.
+                Covers technical SEO, on-page optimization, content gaps, backlink analysis,
+                and actionable recommendations for improving organic search rankings.</p>
+            ]]></field>
+            <field name="trigger_phrases">SEO audit, site audit, search performance review, technical SEO check, SEO analysis</field>
+        </record>
+
+        <record id="skill_ai_seo" model="marketing.skill">
+            <field name="name">AI SEO</field>
+            <field name="technical_name">ai-seo</field>
+            <field name="category_id" ref="category_seo_content"/>
+            <field name="sequence">20</field>
+            <field name="difficulty">advanced</field>
+            <field name="description"><![CDATA[
+                <p>AI-powered SEO optimization skill that leverages artificial intelligence
+                for keyword research, content optimization, SERP analysis, and automated
+                SEO recommendations at scale.</p>
+            ]]></field>
+            <field name="trigger_phrases">AI SEO, automated SEO, AI keyword research, machine learning SEO, AI content optimization</field>
+        </record>
+
+        <record id="skill_site_architecture" model="marketing.skill">
+            <field name="name">Site Architecture</field>
+            <field name="technical_name">site-architecture</field>
+            <field name="category_id" ref="category_seo_content"/>
+            <field name="sequence">30</field>
+            <field name="difficulty">advanced</field>
+            <field name="description"><![CDATA[
+                <p>Website architecture planning skill for designing optimal URL structures,
+                internal linking strategies, navigation hierarchies, and content silos
+                that maximize search engine crawlability and user experience.</p>
+            ]]></field>
+            <field name="trigger_phrases">site architecture, URL structure, internal linking, site structure, navigation design, content silos</field>
+        </record>
+
+        <record id="skill_programmatic_seo" model="marketing.skill">
+            <field name="name">Programmatic SEO</field>
+            <field name="technical_name">programmatic-seo</field>
+            <field name="category_id" ref="category_seo_content"/>
+            <field name="sequence">40</field>
+            <field name="difficulty">advanced</field>
+            <field name="description"><![CDATA[
+                <p>Programmatic SEO skill for creating scalable, template-driven pages
+                targeting long-tail keywords. Includes database-driven content generation,
+                template design, and quality control at scale.</p>
+            ]]></field>
+            <field name="trigger_phrases">programmatic SEO, pSEO, template pages, long-tail keywords at scale, automated landing pages</field>
+        </record>
+
+        <record id="skill_schema_markup" model="marketing.skill">
+            <field name="name">Schema Markup</field>
+            <field name="technical_name">schema-markup</field>
+            <field name="category_id" ref="category_seo_content"/>
+            <field name="sequence">50</field>
+            <field name="difficulty">intermediate</field>
+            <field name="description"><![CDATA[
+                <p>Structured data and schema markup skill for implementing JSON-LD,
+                rich snippets, FAQ schema, product schema, and other structured data
+                types to enhance search engine result appearance.</p>
+            ]]></field>
+            <field name="trigger_phrases">schema markup, structured data, JSON-LD, rich snippets, FAQ schema, product schema</field>
+        </record>
+
+        <record id="skill_content_strategy" model="marketing.skill">
+            <field name="name">Content Strategy</field>
+            <field name="technical_name">content-strategy</field>
+            <field name="category_id" ref="category_seo_content"/>
+            <field name="sequence">60</field>
+            <field name="difficulty">intermediate</field>
+            <field name="description"><![CDATA[
+                <p>Content strategy skill for planning editorial calendars, topic clusters,
+                content distribution, and measuring content ROI. Covers blog posts,
+                guides, case studies, and multimedia content planning.</p>
+            ]]></field>
+            <field name="trigger_phrases">content strategy, editorial calendar, content plan, topic clusters, content marketing, blog strategy</field>
+        </record>
+
+        <!-- ==================== CRO Skills ==================== -->
+
+        <record id="skill_page_cro" model="marketing.skill">
+            <field name="name">Page CRO</field>
+            <field name="technical_name">page-cro</field>
+            <field name="category_id" ref="category_cro"/>
+            <field name="sequence">10</field>
+            <field name="difficulty">intermediate</field>
+            <field name="description"><![CDATA[
+                <p>Conversion rate optimization skill for analyzing and improving any
+                marketing page. Covers 7 analysis dimensions including value proposition,
+                visual hierarchy, trust signals, and call-to-action optimization.</p>
+            ]]></field>
+            <field name="trigger_phrases">page CRO, conversion rate optimization, this page isn't converting, optimize landing page, improve conversions</field>
+        </record>
+
+        <record id="skill_signup_flow_cro" model="marketing.skill">
+            <field name="name">Signup Flow CRO</field>
+            <field name="technical_name">signup-flow-cro</field>
+            <field name="category_id" ref="category_cro"/>
+            <field name="sequence">20</field>
+            <field name="difficulty">intermediate</field>
+            <field name="description"><![CDATA[
+                <p>Signup flow optimization skill for reducing friction in registration
+                processes. Covers form design, progressive profiling, social login,
+                email verification flows, and activation metrics.</p>
+            ]]></field>
+            <field name="trigger_phrases">signup flow, registration optimization, reduce signup friction, onboarding signup, signup conversion</field>
+        </record>
+
+        <record id="skill_onboarding_cro" model="marketing.skill">
+            <field name="name">Onboarding CRO</field>
+            <field name="technical_name">onboarding-cro</field>
+            <field name="category_id" ref="category_cro"/>
+            <field name="sequence">30</field>
+            <field name="difficulty">advanced</field>
+            <field name="description"><![CDATA[
+                <p>User onboarding optimization skill for improving activation rates
+                and time-to-value. Covers welcome flows, product tours, checklists,
+                milestone tracking, and personalized onboarding paths.</p>
+            ]]></field>
+            <field name="trigger_phrases">onboarding optimization, user activation, time to value, product tour, welcome flow, activation rate</field>
+        </record>
+
+        <record id="skill_form_cro" model="marketing.skill">
+            <field name="name">Form CRO</field>
+            <field name="technical_name">form-cro</field>
+            <field name="category_id" ref="category_cro"/>
+            <field name="sequence">40</field>
+            <field name="difficulty">beginner</field>
+            <field name="description"><![CDATA[
+                <p>Form optimization skill for improving form completion rates.
+                Covers field reduction, input validation, error handling, multi-step forms,
+                and accessibility best practices.</p>
+            ]]></field>
+            <field name="trigger_phrases">form optimization, form CRO, improve form conversion, form completion rate, reduce form abandonment</field>
+        </record>
+
+        <record id="skill_popup_cro" model="marketing.skill">
+            <field name="name">Popup CRO</field>
+            <field name="technical_name">popup-cro</field>
+            <field name="category_id" ref="category_cro"/>
+            <field name="sequence">50</field>
+            <field name="difficulty">beginner</field>
+            <field name="description"><![CDATA[
+                <p>Popup optimization skill for creating effective exit-intent popups,
+                slide-ins, notification bars, and modal overlays that convert without
+                annoying users.</p>
+            ]]></field>
+            <field name="trigger_phrases">popup optimization, exit intent popup, popup CRO, modal optimization, slide-in popup</field>
+        </record>
+
+        <record id="skill_paywall_upgrade_cro" model="marketing.skill">
+            <field name="name">Paywall Upgrade CRO</field>
+            <field name="technical_name">paywall-upgrade-cro</field>
+            <field name="category_id" ref="category_cro"/>
+            <field name="sequence">60</field>
+            <field name="difficulty">advanced</field>
+            <field name="description"><![CDATA[
+                <p>Paywall and upgrade flow optimization skill for improving free-to-paid
+                conversion. Covers pricing page design, feature gating, trial experiences,
+                and upgrade prompts.</p>
+            ]]></field>
+            <field name="trigger_phrases">paywall optimization, upgrade flow, free to paid conversion, pricing page CRO, trial conversion</field>
+        </record>
+
+        <!-- ==================== Copywriting & Content Skills ==================== -->
+
+        <record id="skill_copywriting" model="marketing.skill">
+            <field name="name">Copywriting</field>
+            <field name="technical_name">copywriting</field>
+            <field name="category_id" ref="category_copywriting"/>
+            <field name="sequence">10</field>
+            <field name="difficulty">intermediate</field>
+            <field name="description"><![CDATA[
+                <p>General copywriting skill for crafting compelling marketing copy.
+                Covers headlines, value propositions, CTAs, benefit-driven copy,
+                and persuasion frameworks (PAS, AIDA, Before-After-Bridge).</p>
+            ]]></field>
+            <field name="trigger_phrases">copywriting, write copy, marketing copy, headline writing, CTA copy, persuasive writing</field>
+        </record>
+
+        <record id="skill_copy_editing" model="marketing.skill">
+            <field name="name">Copy Editing</field>
+            <field name="technical_name">copy-editing</field>
+            <field name="category_id" ref="category_copywriting"/>
+            <field name="sequence">20</field>
+            <field name="difficulty">beginner</field>
+            <field name="description"><![CDATA[
+                <p>Copy editing skill for reviewing and improving existing marketing copy.
+                Covers clarity, conciseness, tone consistency, grammar, and brand voice alignment.</p>
+            ]]></field>
+            <field name="trigger_phrases">copy editing, edit copy, review copy, improve copy, proofread, tone check</field>
+        </record>
+
+        <record id="skill_cold_email" model="marketing.skill">
+            <field name="name">Cold Email</field>
+            <field name="technical_name">cold-email</field>
+            <field name="category_id" ref="category_copywriting"/>
+            <field name="sequence">30</field>
+            <field name="difficulty">intermediate</field>
+            <field name="description"><![CDATA[
+                <p>Cold email outreach skill for crafting personalized cold emails
+                that get responses. Covers subject lines, personalization, follow-up
+                sequences, and deliverability best practices.</p>
+            ]]></field>
+            <field name="trigger_phrases">cold email, outreach email, cold outreach, email prospecting, sales email, cold email sequence</field>
+        </record>
+
+        <record id="skill_email_sequence" model="marketing.skill">
+            <field name="name">Email Sequence</field>
+            <field name="technical_name">email-sequence</field>
+            <field name="category_id" ref="category_copywriting"/>
+            <field name="sequence">40</field>
+            <field name="difficulty">intermediate</field>
+            <field name="description"><![CDATA[
+                <p>Email sequence design skill for creating automated email workflows.
+                Covers welcome sequences, nurture campaigns, re-engagement flows,
+                onboarding emails, and drip campaign strategy.</p>
+            ]]></field>
+            <field name="trigger_phrases">email sequence, drip campaign, email automation, welcome sequence, nurture campaign, email workflow</field>
+        </record>
+
+        <record id="skill_social_content" model="marketing.skill">
+            <field name="name">Social Content</field>
+            <field name="technical_name">social-content</field>
+            <field name="category_id" ref="category_copywriting"/>
+            <field name="sequence">50</field>
+            <field name="difficulty">beginner</field>
+            <field name="description"><![CDATA[
+                <p>Social media content creation skill for writing engaging posts
+                across LinkedIn, Twitter/X, Instagram, and other platforms. Covers
+                hooks, formatting, hashtags, and platform-specific best practices.</p>
+            ]]></field>
+            <field name="trigger_phrases">social content, social media posts, LinkedIn post, Twitter post, social media copy, social media strategy</field>
+        </record>
+
+        <!-- ==================== Paid & Measurement Skills ==================== -->
+
+        <record id="skill_paid_ads" model="marketing.skill">
+            <field name="name">Paid Ads</field>
+            <field name="technical_name">paid-ads</field>
+            <field name="category_id" ref="category_paid_measurement"/>
+            <field name="sequence">10</field>
+            <field name="difficulty">intermediate</field>
+            <field name="description"><![CDATA[
+                <p>Paid advertising skill for managing campaigns across Google Ads,
+                Meta Ads, LinkedIn Ads, and other platforms. Covers campaign structure,
+                targeting, bidding strategies, and budget optimization.</p>
+            ]]></field>
+            <field name="trigger_phrases">paid ads, PPC, Google Ads, Meta Ads, LinkedIn Ads, paid advertising, ad campaign, SEM</field>
+        </record>
+
+        <record id="skill_ad_creative" model="marketing.skill">
+            <field name="name">Ad Creative</field>
+            <field name="technical_name">ad-creative</field>
+            <field name="category_id" ref="category_paid_measurement"/>
+            <field name="sequence">20</field>
+            <field name="difficulty">intermediate</field>
+            <field name="description"><![CDATA[
+                <p>Ad creative development skill for designing effective ad copy and
+                creative briefs. Covers ad formats, creative testing, messaging frameworks,
+                and performance creative best practices.</p>
+            ]]></field>
+            <field name="trigger_phrases">ad creative, ad copy, creative brief, ad design, ad messaging, performance creative</field>
+        </record>
+
+        <record id="skill_ab_test_setup" model="marketing.skill">
+            <field name="name">A/B Test Setup</field>
+            <field name="technical_name">ab-test-setup</field>
+            <field name="category_id" ref="category_paid_measurement"/>
+            <field name="sequence">30</field>
+            <field name="difficulty">intermediate</field>
+            <field name="description"><![CDATA[
+                <p>A/B testing skill for designing statistically valid experiments.
+                Covers hypothesis formation, sample size calculation, test duration,
+                variant design, and results analysis.</p>
+            ]]></field>
+            <field name="trigger_phrases">A/B test, split test, experiment setup, conversion test, hypothesis testing, test design</field>
+        </record>
+
+        <record id="skill_analytics_tracking" model="marketing.skill">
+            <field name="name">Analytics Tracking</field>
+            <field name="technical_name">analytics-tracking</field>
+            <field name="category_id" ref="category_paid_measurement"/>
+            <field name="sequence">40</field>
+            <field name="difficulty">intermediate</field>
+            <field name="description"><![CDATA[
+                <p>Analytics and tracking setup skill for implementing measurement
+                across marketing channels. Covers GA4, UTM parameters, conversion tracking,
+                event setup, and attribution modeling.</p>
+            ]]></field>
+            <field name="trigger_phrases">analytics tracking, GA4 setup, conversion tracking, UTM parameters, event tracking, attribution</field>
+        </record>
+
+        <!-- ==================== Growth & Retention Skills ==================== -->
+
+        <record id="skill_referral_program" model="marketing.skill">
+            <field name="name">Referral Program</field>
+            <field name="technical_name">referral-program</field>
+            <field name="category_id" ref="category_growth_retention"/>
+            <field name="sequence">10</field>
+            <field name="difficulty">advanced</field>
+            <field name="description"><![CDATA[
+                <p>Referral program design skill for creating viral growth loops.
+                Covers incentive structures, referral mechanics, tracking, fraud prevention,
+                and program optimization.</p>
+            ]]></field>
+            <field name="trigger_phrases">referral program, refer a friend, referral marketing, viral loop, word of mouth, referral incentives</field>
+        </record>
+
+        <record id="skill_free_tool_strategy" model="marketing.skill">
+            <field name="name">Free Tool Strategy</field>
+            <field name="technical_name">free-tool-strategy</field>
+            <field name="category_id" ref="category_growth_retention"/>
+            <field name="sequence">20</field>
+            <field name="difficulty">advanced</field>
+            <field name="description"><![CDATA[
+                <p>Free tool development strategy skill for creating tools that drive
+                organic traffic and lead generation. Covers tool ideation, SEO value,
+                lead capture, and monetization paths.</p>
+            ]]></field>
+            <field name="trigger_phrases">free tool, lead gen tool, free calculator, interactive tool, tool-based marketing, free resource</field>
+        </record>
+
+        <record id="skill_churn_prevention" model="marketing.skill">
+            <field name="name">Churn Prevention</field>
+            <field name="technical_name">churn-prevention</field>
+            <field name="category_id" ref="category_growth_retention"/>
+            <field name="sequence">30</field>
+            <field name="difficulty">advanced</field>
+            <field name="description"><![CDATA[
+                <p>Churn prevention skill for reducing customer attrition. Covers churn
+                prediction, win-back campaigns, engagement scoring, cancel flow optimization,
+                and retention metrics.</p>
+            ]]></field>
+            <field name="trigger_phrases">churn prevention, reduce churn, customer retention, win-back, cancel flow, churn prediction</field>
+        </record>
+
+        <record id="skill_lead_magnets" model="marketing.skill">
+            <field name="name">Lead Magnets</field>
+            <field name="technical_name">lead-magnets</field>
+            <field name="category_id" ref="category_growth_retention"/>
+            <field name="sequence">40</field>
+            <field name="difficulty">beginner</field>
+            <field name="description"><![CDATA[
+                <p>Lead magnet creation skill for designing valuable content offers
+                that capture email addresses. Covers ebooks, checklists, templates,
+                webinars, and gated content strategy.</p>
+            ]]></field>
+            <field name="trigger_phrases">lead magnet, gated content, ebook, checklist, template, content offer, email capture</field>
+        </record>
+
+        <!-- ==================== Sales & RevOps Skills ==================== -->
+
+        <record id="skill_revops" model="marketing.skill">
+            <field name="name">RevOps</field>
+            <field name="technical_name">revops</field>
+            <field name="category_id" ref="category_sales_revops"/>
+            <field name="sequence">10</field>
+            <field name="difficulty">advanced</field>
+            <field name="description"><![CDATA[
+                <p>Revenue operations skill for aligning marketing, sales, and customer
+                success. Covers pipeline management, lead scoring, CRM optimization,
+                reporting dashboards, and revenue attribution.</p>
+            ]]></field>
+            <field name="trigger_phrases">RevOps, revenue operations, pipeline management, lead scoring, CRM optimization, revenue attribution</field>
+        </record>
+
+        <record id="skill_sales_enablement" model="marketing.skill">
+            <field name="name">Sales Enablement</field>
+            <field name="technical_name">sales-enablement</field>
+            <field name="category_id" ref="category_sales_revops"/>
+            <field name="sequence">20</field>
+            <field name="difficulty">intermediate</field>
+            <field name="description"><![CDATA[
+                <p>Sales enablement skill for creating materials that help sales teams
+                close deals. Covers battle cards, case studies, objection handling,
+                demo scripts, and sales collateral.</p>
+            ]]></field>
+            <field name="trigger_phrases">sales enablement, battle cards, sales collateral, objection handling, demo script, case study</field>
+        </record>
+
+        <record id="skill_launch_strategy" model="marketing.skill">
+            <field name="name">Launch Strategy</field>
+            <field name="technical_name">launch-strategy</field>
+            <field name="category_id" ref="category_sales_revops"/>
+            <field name="sequence">30</field>
+            <field name="difficulty">advanced</field>
+            <field name="description"><![CDATA[
+                <p>Product launch strategy skill for planning and executing successful
+                product launches. Covers launch timelines, channel strategy, messaging,
+                PR, and post-launch optimization.</p>
+            ]]></field>
+            <field name="trigger_phrases">launch strategy, product launch, go-to-market, GTM, launch plan, launch campaign</field>
+        </record>
+
+        <record id="skill_pricing_strategy" model="marketing.skill">
+            <field name="name">Pricing Strategy</field>
+            <field name="technical_name">pricing-strategy</field>
+            <field name="category_id" ref="category_sales_revops"/>
+            <field name="sequence">40</field>
+            <field name="difficulty">advanced</field>
+            <field name="description"><![CDATA[
+                <p>Pricing strategy skill for optimizing pricing models, tiers, and
+                packaging. Covers value-based pricing, competitive analysis, price
+                testing, and pricing page design.</p>
+            ]]></field>
+            <field name="trigger_phrases">pricing strategy, pricing model, pricing tiers, pricing page, value-based pricing, price optimization</field>
+        </record>
+
+        <!-- ==================== Strategy & Research Skills ==================== -->
+
+        <record id="skill_marketing_ideas" model="marketing.skill">
+            <field name="name">Marketing Ideas</field>
+            <field name="technical_name">marketing-ideas</field>
+            <field name="category_id" ref="category_strategy"/>
+            <field name="sequence">10</field>
+            <field name="difficulty">beginner</field>
+            <field name="description"><![CDATA[
+                <p>Marketing ideation skill for generating creative marketing ideas
+                and growth experiments. Covers brainstorming frameworks, channel
+                exploration, and experiment prioritization (ICE scoring).</p>
+            ]]></field>
+            <field name="trigger_phrases">marketing ideas, growth experiments, brainstorm, marketing brainstorm, creative ideas, growth hacks</field>
+        </record>
+
+        <record id="skill_marketing_psychology" model="marketing.skill">
+            <field name="name">Marketing Psychology</field>
+            <field name="technical_name">marketing-psychology</field>
+            <field name="category_id" ref="category_strategy"/>
+            <field name="sequence">20</field>
+            <field name="difficulty">intermediate</field>
+            <field name="description"><![CDATA[
+                <p>Marketing psychology skill for applying behavioral science principles
+                to marketing. Covers cognitive biases, persuasion techniques, social proof,
+                scarcity, anchoring, and framing effects.</p>
+            ]]></field>
+            <field name="trigger_phrases">marketing psychology, behavioral science, cognitive biases, persuasion, social proof, scarcity, anchoring</field>
+        </record>
+
+        <record id="skill_customer_research" model="marketing.skill">
+            <field name="name">Customer Research</field>
+            <field name="technical_name">customer-research</field>
+            <field name="category_id" ref="category_strategy"/>
+            <field name="sequence">30</field>
+            <field name="difficulty">intermediate</field>
+            <field name="description"><![CDATA[
+                <p>Customer research skill for understanding target audiences through
+                surveys, interviews, and data analysis. Covers persona development,
+                jobs-to-be-done, customer journey mapping, and voice of customer.</p>
+            ]]></field>
+            <field name="trigger_phrases">customer research, user research, persona, ICP, ideal customer profile, customer interviews, JTBD</field>
+        </record>
+
+        <record id="skill_competitor_alternatives" model="marketing.skill">
+            <field name="name">Competitor Alternatives</field>
+            <field name="technical_name">competitor-alternatives</field>
+            <field name="category_id" ref="category_strategy"/>
+            <field name="sequence">40</field>
+            <field name="difficulty">intermediate</field>
+            <field name="description"><![CDATA[
+                <p>Competitive analysis skill for creating alternative and comparison
+                pages. Covers competitor positioning, feature comparison matrices,
+                differentiation strategies, and comparison page SEO.</p>
+            ]]></field>
+            <field name="trigger_phrases">competitor analysis, alternatives page, comparison page, competitive analysis, vs page, competitor comparison</field>
+        </record>
+
+        <record id="skill_product_marketing_context" model="marketing.skill">
+            <field name="name">Product Marketing Context</field>
+            <field name="technical_name">product-marketing-context</field>
+            <field name="category_id" ref="category_strategy"/>
+            <field name="sequence">50</field>
+            <field name="difficulty">beginner</field>
+            <field name="description"><![CDATA[
+                <p>Foundation skill for creating and maintaining a product marketing
+                context document. Captures positioning, messaging, target audience,
+                and ICP information that all other marketing skills reference.</p>
+            ]]></field>
+            <field name="trigger_phrases">product context, marketing context, set up context, positioning, target audience, ICP, ideal customer profile</field>
+        </record>
+
+    </data>
+</odoo>

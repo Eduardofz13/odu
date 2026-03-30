@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Marketing Skills Module Category -->
+        <record id="module_category_marketing_skills" model="ir.module.category">
+            <field name="name">Marketing Skills</field>
+            <field name="description">Marketing skills management and campaign tracking</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <!-- Marketing User Group -->
+        <record id="group_marketing_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="category_id" ref="module_category_marketing_skills"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <!-- Marketing Manager Group -->
+        <record id="group_marketing_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="category_id" ref="module_category_marketing_skills"/>
+            <field name="implied_ids" eval="[(4, ref('group_marketing_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+    </data>
+</odoo>
